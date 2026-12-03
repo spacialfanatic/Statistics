@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="A concise interactive statistics homework on correlation, least-squares regression, both regression lines, and independence.">
+<title>Statistics | Correlation & Regression</title>
+<style>
+:root{color-scheme:dark;--bg:#000;--ink:#69d6ca;--muted:#a7bec8;--line:#2d4054;--panel:#142235;--deep:#101d2d;--gold:#e3bc7e;--light:#d6e9ee}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--light);font:16px/1.75 Arial,sans-serif}header,main,footer{max-width:1220px;margin:auto;padding:24px 30px}header{display:flex;justify-content:space-between;gap:20px;border-bottom:1px solid var(--line)}a{color:var(--ink);text-underline-offset:4px}.brand{font-size:18px;font-weight:bold;text-decoration:none;letter-spacing:1px}.brand span{font-weight:normal}nav{display:flex;gap:22px;font-size:14px;flex-wrap:wrap}h1,h2,h3,summary,label{color:var(--ink)}h1{font-size:clamp(44px,6vw,76px);font-weight:500;line-height:1.06;letter-spacing:-3px;margin:18px 0 26px}h1 em{font-family:Georgia,serif}h2{font-size:34px;font-weight:500;line-height:1.2;letter-spacing:-1px;margin:12px 0 24px}h3{font-size:22px;font-weight:500;margin:0 0 15px}p{color:var(--muted);margin:12px 0 20px}strong{color:var(--light)}.eyebrow{font:14px/1.7 monospace;letter-spacing:1.5px;color:var(--ink)}.hero{display:grid;grid-template-columns:1.3fr 1fr;gap:50px;align-items:center;padding:38px 0 50px}.hero-art{border:1px solid var(--line);background:radial-gradient(ellipse,#24465a,var(--deep) 75%);border-radius:130px 130px 8px 8px;text-align:center;padding:60px 20px}.hero-art b{display:block;font:36px/1.9 Georgia,serif;color:var(--ink)}.hero-art .gold{font-size:25px;color:var(--gold)}.strip{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;padding:24px 0;border-block:1px solid var(--line)}.strip b{display:block;font:28px Georgia,serif;color:var(--ink)}.strip span{font-size:14px;color:var(--muted)}section{padding-top:64px;scroll-margin-top:24px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}.card{padding:24px;background:var(--panel);border:1px solid var(--line);border-radius:7px;min-width:0}.formula{font:20px/1.9 Georgia,serif;color:var(--light);background:var(--deep);border:1px solid var(--line);padding:18px 20px;border-radius:5px;margin:18px 0;overflow-wrap:anywhere}.notice{border-left:3px solid var(--ink);background:var(--panel);padding:18px 22px;color:var(--muted);margin:22px 0}.notice.gold{border-color:var(--gold)}.note{font-size:14px;color:var(--muted)}.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:6px;margin:22px 0}table{border-collapse:collapse;width:100%;background:var(--panel);font-size:15px}th,td{padding:16px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line);min-width:145px}th{color:var(--ink);background:#1e3349;font-weight:500}tr:last-child td{border:0}caption{text-align:left;padding:14px;background:var(--deep);caption-side:bottom;font-size:14px;color:var(--muted)}.controls{display:flex;flex-wrap:wrap;gap:18px;align-items:end;padding:22px;background:var(--panel);border:1px solid var(--line);border-radius:7px;margin:22px 0}.field{flex:1;min-width:145px}label{display:block;font-size:14px;margin-bottom:7px}input,button,select{font:inherit;background:var(--deep);color:var(--light);border:1px solid #4d697d;border-radius:4px;padding:10px 12px;min-height:46px}input,select{width:100%}button{background:#087e65;color:#fff;cursor:pointer}button:hover{background:#096e5b}a:focus-visible,input:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--ink);outline-offset:4px}.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin:20px 0}.kpi{padding:18px;border:1px solid var(--line);background:var(--deep);border-radius:6px}.kpi span{display:block;color:var(--muted);font-size:14px}.kpi b{font:28px/1.8 Georgia,serif;color:var(--ink)}canvas{width:100%;height:290px;display:block;border-radius:5px;background:var(--deep)}.legend{font-size:14px;color:var(--muted);margin:12px 0}.teal{color:var(--ink)}.gold{color:var(--gold)}.error{color:#ffb0af}details{border-top:1px solid var(--line);padding:18px 0;margin:15px 0}summary{cursor:pointer}pre{overflow:auto;background:var(--deep);padding:20px;color:var(--light);font:14px/1.7 monospace}li{margin:8px 0;color:var(--muted)}.skip{position:absolute;left:-9999px}.skip:focus{left:20px;top:12px;background:var(--panel);padding:12px}footer{margin-top:55px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}noscript{display:block;padding:20px;color:var(--gold)}.flow{display:flex;justify-content:space-around;gap:12px;flex-wrap:wrap;background:var(--deep);border:1px solid var(--line);padding:24px;color:var(--ink);font:22px Georgia,serif}.bar{height:34px;display:flex;background:var(--deep);border:1px solid var(--line);overflow:hidden;border-radius:4px}.bar div{background:var(--ink);height:100%}.quiz p{margin-bottom:8px}
+@media(max-width:740px){header,main,footer{padding-left:20px;padding-right:20px}header{flex-direction:column}.hero,.grid{grid-template-columns:1fr}.hero{gap:25px}.hero-art{padding:26px 16px}.hero-art b{font-size:30px}h1{letter-spacing:-2px}h2{font-size:29px}.strip{gap:12px}.strip b{font-size:23px}.strip span{font-size:14px}.kpis{grid-template-columns:1fr}.card{padding:18px}section{padding-top:45px}.formula{font-size:18px}canvas{height:260px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{ :root{color-scheme:light}body{background:white;color:#123;font-size:11pt}p,li,.note,.notice{color:#234}h1,h2,h3,summary,label,.eyebrow{color:#145b56}header,main,footer{max-width:none;padding:12px}.hero{display:block;padding:15px 0}h1{font-size:38pt}.hero-art,nav,.controls,.skip{display:none}.card,.formula,.notice,table,th,.kpi,.flow{background:#f1f5f6;color:#123;border-color:#bbc}strong,.kpi b{color:#123}section{padding-top:25px}.card,.formula{break-inside:avoid}canvas{background:#101d2d;print-color-adjust:exact}.table-wrap{overflow:visible}th,td{min-width:0;font-size:9pt;padding:9px}.strip b{color:#145b56}.grid{gap:12px}.note{font-size:10pt}footer{margin-top:25px}}
+
+textarea{width:100%;min-height:180px;resize:vertical;font:15px/1.65 monospace;background:var(--deep);color:var(--light);border:1px solid #4d697d;border-radius:4px;padding:12px}
+textarea:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.plot{width:100%;height:auto;display:block;background:var(--deep);border-radius:5px}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.secondary{background:var(--deep);color:var(--ink)}.secondary:hover{background:#1e3349}
+.hero-art{padding:40px 18px}.hero-art b{font-size:30px}
+.table-wrap td,.table-wrap th{min-width:80px}.formula small{font-size:15px;color:var(--muted)}
+#results[hidden],#plotWrap[hidden]{display:none}
+.badge{color:var(--gold);font:14px/1.7 monospace}
+@media print{textarea,.actions,#error{display:none}.plot{print-color-adjust:exact}details{display:none}.hero-art{display:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#correlation">Skip to content</a>
+<header><a class="brand" href="#">◈ STATISTICS<span>LAB</span></a><nav aria-label="Main navigation"><a href="#correlation">Correlation</a><a href="#regression">Regression</a><a href="#experiment">Dataset</a><a href="#independence">Independence</a></nav></header>
+<main>
+<div class="hero"><div><div class="eyebrow">HOMEWORK / CORRELATION & REGRESSION</div><h1>Measure.<br><em>Fit.</em><br>Explain.</h1><p>Measure linear association, derive both least-squares regression lines, and understand what independence tells us about correlation.</p><a href="#experiment">Explore a dataset ↓</a></div><div class="hero-art"><div class="eyebrow">THE CENTRAL CONNECTION</div><b>ŷ = a + bx</b><b class="gold">b<sub>Y|X</sub>b<sub>X|Y</sub> = r²</b><b>X ⟂ Y ⇒ ρ = 0</b><span class="note">With finite, nonzero variances.</span></div></div>
+<div class="strip"><div><b>Correlation</b><span>Strength and direction of linear association</span></div><div><b>Regression</b><span>The best straight-line fit in each direction</span></div><div><b>Independence</b><span>A stronger property than zero correlation</span></div></div>
+<noscript>The theory and worked example are available without JavaScript. Enable JavaScript to calculate results for your own data.</noscript>
+
+<section id="correlation">
+<div class="eyebrow">01 / MEASURING ASSOCIATION</div><h2>What does correlation measure?</h2>
+<p>For random variables with finite, positive variances, the <strong>Pearson correlation coefficient</strong> is the covariance divided by the product of the standard deviations:</p>
+<div class="formula">Cov(X,Y) = E[(X − μ<sub>X</sub>)(Y − μ<sub>Y</sub>)]<br>ρ = Cov(X,Y) / (σ<sub>X</sub>σ<sub>Y</sub>), &nbsp; −1 ≤ ρ ≤ 1.</div>
+<p>A positive value indicates that larger values of X tend to accompany larger values of Y; a negative value indicates an opposite linear tendency. Values near ±1 indicate strong linear association. <strong>Zero correlation does not exclude nonlinear dependence.</strong> Correlation alone does not establish causality and can be strongly affected by outliers.</p>
+<p>For n observed pairs (x<sub>i</sub>, y<sub>i</sub>), define the centered sums:</p>
+<div class="formula">x̄ = (1/n)Σx<sub>i</sub>, &nbsp; ȳ = (1/n)Σy<sub>i</sub><br>
+S<sub>xx</sub> = Σ(x<sub>i</sub> − x̄)², &nbsp; S<sub>yy</sub> = Σ(y<sub>i</sub> − ȳ)²<br>
+S<sub>xy</sub> = Σ(x<sub>i</sub> − x̄)(y<sub>i</sub> − ȳ), &nbsp; r = S<sub>xy</sub>/√(S<sub>xx</sub>S<sub>yy</sub>).</div>
+<p class="note">All sums run from i = 1 to n. Population correlation is denoted by ρ; its sample counterpart is r. The common n − 1 factors in sample covariance and variances cancel in r. If either variable is constant, correlation is undefined.</p>
+</section>
+
+<section id="regression">
+<div class="eyebrow">02 / SOLVING FOR a AND b</div><h2>Find the least-squares line</h2>
+<p>To predict Y from X, choose a and b to minimize the sum of squared <strong>vertical residuals</strong>:</p>
+<div class="formula">Q(a,b) = Σ[y<sub>i</sub> − (a + bx<sub>i</sub>)]².</div>
+<p>Setting both partial derivatives to zero gives the normal equations:</p>
+<div class="formula">∂Q/∂a = −2Σ(y<sub>i</sub> − a − bx<sub>i</sub>) = 0<br>
+∂Q/∂b = −2Σx<sub>i</sub>(y<sub>i</sub> − a − bx<sub>i</sub>) = 0<br><br>
+na + bΣx<sub>i</sub> = Σy<sub>i</sub><br>
+aΣx<sub>i</sub> + bΣx<sub>i</sub>² = Σx<sub>i</sub>y<sub>i</sub>.</div>
+<p>The first equation gives a = ȳ − bx̄. Substituting it into the second gives bS<sub>xx</sub> = S<sub>xy</sub>. Since Q is a convex quadratic, this stationary point is the unique minimum when S<sub>xx</sub> &gt; 0.</p>
+<div class="grid">
+<article class="card"><h3>Regression of Y on X</h3><div class="formula">ŷ = a<sub>Y|X</sub> + b<sub>Y|X</sub>x<br>b<sub>Y|X</sub> = S<sub>xy</sub>/S<sub>xx</sub><br>a<sub>Y|X</sub> = ȳ − b<sub>Y|X</sub>x̄.</div><p>Minimizes squared errors in Y. The slope has units of Y per unit of X.</p></article>
+<article class="card"><h3>Regression of X on Y</h3><div class="formula">x̂ = a<sub>X|Y</sub> + b<sub>X|Y</sub>y<br>b<sub>X|Y</sub> = S<sub>xy</sub>/S<sub>yy</sub><br>a<sub>X|Y</sub> = x̄ − b<sub>X|Y</sub>ȳ.</div><p>Minimizes squared errors in X. The slope has units of X per unit of Y.</p></article>
+</div>
+<p>Both lines pass through (x̄,ȳ). The second fit must be calculated by swapping the roles of the variables; algebraically inverting the first line generally gives a different result. With both variances positive, the two fitted lines coincide only when |r| = 1.</p>
+<div class="notice">Regression describes a direction of prediction; correlation is symmetric and dimensionless. In simple least-squares regression with an intercept and positive sample variances, R² = r². A fitted line need not describe the true conditional mean E[Y | X] if that relationship is nonlinear.</div>
+</section>
+
+<section id="geometric">
+<div class="eyebrow">03 / A PRODUCT IDENTITY</div><h2>The geometric-mean relationship</h2>
+<p>Using s<sub>X</sub> = √[S<sub>xx</sub>/(n − 1)] and s<sub>Y</sub> = √[S<sub>yy</sub>/(n − 1)], the slopes can also be written as:</p>
+<div class="formula">b<sub>Y|X</sub> = r(s<sub>Y</sub>/s<sub>X</sub>), &nbsp; b<sub>X|Y</sub> = r(s<sub>X</sub>/s<sub>Y</sub>)<br><br>
+b<sub>Y|X</sub>b<sub>X|Y</sub> = S<sub>xy</sub>²/(S<sub>xx</sub>S<sub>yy</sub>) = r²<br>
+√(b<sub>Y|X</sub>b<sub>X|Y</sub>) = |r|.</div>
+<div class="notice gold"><strong>The sign matters:</strong> r equals the positive square root when the slopes are positive, and its negative when both slopes are negative. Thus r = sign(S<sub>xy</sub>)√(b<sub>Y|X</sub>b<sub>X|Y</sub>), using sign(0) = 0. For negative slopes, “signed geometric mean” is shorthand; the usual geometric mean is defined for nonnegative inputs.</div>
+</section>
+
+<section id="example">
+<div class="eyebrow">04 / WORKED EXAMPLE</div><h2>Two fits from five observations</h2>
+<div class="table-wrap"><table><caption>A small illustrative dataset; the interactive calculator starts with these values.</caption><thead><tr><th>Observation</th><th>X</th><th>Y</th></tr></thead><tbody><tr><td>1</td><td>1</td><td>2</td></tr><tr><td>2</td><td>2</td><td>4</td></tr><tr><td>3</td><td>3</td><td>5</td></tr><tr><td>4</td><td>4</td><td>4</td></tr><tr><td>5</td><td>5</td><td>5</td></tr></tbody></table></div>
+<div class="formula">x̄ = 3, &nbsp; ȳ = 4<br>S<sub>xx</sub> = 10, &nbsp; S<sub>yy</sub> = 6, &nbsp; S<sub>xy</sub> = 6<br><br>
+b<sub>Y|X</sub> = 6/10 = 0.6, &nbsp; a<sub>Y|X</sub> = 4 − 0.6(3) = 2.2<br>
+b<sub>X|Y</sub> = 6/6 = 1, &nbsp; a<sub>X|Y</sub> = 3 − 1(4) = −1<br><br>
+<strong>ŷ = 2.2 + 0.6x &nbsp; and &nbsp; x̂ = −1 + y.</strong><br>
+r = 6/√60 ≈ 0.774597 = √(0.6 × 1), &nbsp; R² = 0.6.</div>
+<p>Inverting the first fit would give x = (y − 2.2)/0.6, which differs from x̂ = −1 + y. The two regressions minimize different residuals.</p>
+</section>
+
+<section id="experiment">
+<div class="eyebrow">INTERACTIVE / YOUR OWN DATA</div><h2>Compute both regression lines</h2><p>Enter one pair per line, separated by a comma, semicolon or whitespace. Use a dot for decimals. Results and the plot update when you select <strong>Compute</strong>; all calculations run locally.</p>
+<div class="grid">
+<div class="card"><label for="dataset">Dataset (X, Y)</label><textarea id="dataset" spellcheck="false" aria-describedby="dataHelp">1, 2
+2, 4
+3, 5
+4, 4
+5, 5</textarea><p class="note" id="dataHelp">2–1,000 pairs; finite values with absolute value ≤ 10¹². An optional first line “X,Y” is accepted.</p><div class="actions"><button id="compute" type="button">Compute</button><button id="resetData" type="button" class="secondary">Worked example</button><button id="negativeData" type="button" class="secondary">Negative correlation</button><button id="nonlinearData" type="button" class="secondary">Zero correlation</button></div><p id="error" class="error" role="alert"></p></div>
+<div class="card" id="plotWrap"><h3>Both lines on the same axes</h3><svg id="scatter" class="plot" viewBox="0 0 640 420" role="img" aria-labelledby="plotTitle plotDesc"><title id="plotTitle">Scatterplot and regression lines</title><desc id="plotDesc">Select Compute to display the data.</desc></svg><p class="legend"><span class="teal">Teal: Y on X</span> · <span class="gold">Gold dashed: X on Y</span> · white dots: observations · pink diamond: centroid.</p></div>
+</div>
+<div id="results" aria-live="polite"></div>
+<p class="note">The plot uses X horizontally and Y vertically for both fits. X-on-Y minimizes horizontal errors in these axes. An undefined fit or correlation is reported when the corresponding variable is constant. Displayed values are rounded; verification uses full floating-point precision.</p>
+<details><summary>Core calculation in JavaScript</summary><pre><code>const Sxx = pairs.reduce((s, [x, y]) =&gt; s + (x - meanX)**2, 0);
+const Syy = pairs.reduce((s, [x, y]) =&gt; s + (y - meanY)**2, 0);
+const Sxy = pairs.reduce((s, [x, y]) =&gt; s + (x - meanX)*(y - meanY), 0);
+
+// Requires Sxx &gt; 0 and Syy &gt; 0:
+const bYX = Sxy / Sxx, aYX = meanY - bYX * meanX;
+const bXY = Sxy / Syy, aXY = meanX - bXY * meanY;
+const r = Sxy / Math.sqrt(Sxx) / Math.sqrt(Syy);
+const signedMean = Math.sign(Sxy) * Math.sqrt(bYX * bXY);
+// r and signedMean agree up to floating-point rounding.</code></pre></details>
+</section>
+
+<section id="independence">
+<div class="eyebrow">05 / PROOF & COUNTEREXAMPLE</div><h2>Independence implies zero correlation</h2>
+<p>Assume X and Y are independent and have finite second moments. Independence makes the joint distribution a product, so the expectation of the product factorizes:</p>
+<div class="formula">E[XY] = ∫∫xy d(P<sub>X</sub> ⊗ P<sub>Y</sub>)(x,y)<br>
+= (∫x dP<sub>X</sub>(x))(∫y dP<sub>Y</sub>(y)) = E[X]E[Y].<br><br>
+Cov(X,Y) = E[XY] − E[X]E[Y] = 0.</div>
+<p>Finite second moments ensure the required integrability. When both variances are also positive, dividing by σ<sub>X</sub>σ<sub>Y</sub> gives <strong>ρ = 0</strong>. If a variable is constant, covariance is still zero but Pearson correlation is undefined.</p>
+<h3 style="margin-top:30px">The converse is false</h3>
+<p>Let X be uniform on {−1, 0, 1} and define Y = X². Then:</p>
+<div class="formula">E[X] = 0, &nbsp; E[Y] = 2/3, &nbsp; E[XY] = E[X³] = 0<br>
+Var(X) = 2/3, &nbsp; Var(Y) = 2/9<br>
+Cov(X,Y) = 0 &nbsp; ⇒ &nbsp; ρ = 0.</div>
+<p>Yet Y is completely determined by X. For example, P(Y = 0 | X = 0) = 1, whereas P(Y = 0) = 1/3, so X and Y are <strong>dependent</strong>. The “Zero correlation” preset plots these three equally weighted outcomes.</p>
+<div class="notice">Independence is a property of the underlying joint distribution. Even when two variables are independent, a finite random sample can have r ≠ 0. Conversely, observing r = 0 does not prove independence.</div>
+</section>
+<footer>Statistics — Correlation & Regression<br>Concise homework · Self-contained HTML · No external dependencies<br><button id="print" type="button" style="margin-top:15px">Print / Save as PDF</button></footer>
+</main>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const fmt = v => {
+  if (v === null) return 'undefined';
+  if (!Number.isFinite(v)) return 'not numerically representable';
+  if (Object.is(v, -0) || v === 0) return '0';
+  if (Math.abs(v) < 1e-5 || Math.abs(v) >= 1e8) return v.toExponential(6);
+  return v.toLocaleString('en-US', {maximumFractionDigits:6});
+};
+function parseData(text) {
+  const lines = text.split(/\r?\n/).map(s => s.trim()).filter(Boolean);
+  if (lines.length && /^x\s*[,;\s]\s*y$/i.test(lines[0])) lines.shift();
+  if (lines.length < 2 || lines.length > 1000) throw Error('Enter between 2 and 1,000 pairs.');
+  return lines.map((line, i) => {
+    const fields = line.split(/[,;\s]+/);
+    if (fields.length !== 2 || fields.some(s => s === '')) throw Error('Row ' + (i+1) + ': enter exactly two numbers.');
+    const values = fields.map(Number);
+    if (values.some(v => !Number.isFinite(v) || Math.abs(v) > 1e12)) throw Error('Row ' + (i+1) + ': use finite numbers with absolute value ≤ 10¹².');
+    return values;
+  });
+}
+function statistics(pairs) {
+  const n = pairs.length, ox = pairs[0][0], oy = pairs[0][1];
+  // Center around the first pair before averaging to reduce cancellation.
+  const dx = pairs.reduce((s,p) => s+(p[0]-ox)/n,0);
+  const dy = pairs.reduce((s,p) => s+(p[1]-oy)/n,0);
+  const mx = ox+dx, my = oy+dy;
+  let xx=0, yy=0, xy=0;
+  for (const [x,y] of pairs) {
+    const u=(x-ox)-dx, v=(y-oy)-dy;
+    xx+=u*u; yy+=v*v; xy+=u*v;
+  }
+  if (![xx,yy,xy].every(Number.isFinite)) throw Error('These values exceed floating-point precision. Rescale your data.');
+  if ((xx===0&&pairs.some(p=>p[0]!==ox))||(yy===0&&pairs.some(p=>p[1]!==oy))) throw Error('The variation is too small for floating-point arithmetic. Rescale your data.');
+  const bYX=xx>0?xy/xx:null, bXY=yy>0?xy/yy:null;
+  const r=xx>0&&yy>0?xy/Math.sqrt(xx)/Math.sqrt(yy):null;
+  const aYX=bYX===null?null:my-bYX*mx, aXY=bXY===null?null:mx-bXY*my;
+  if ([bYX,bXY,aYX,aXY,r].some(v=>v!==null&&!Number.isFinite(v))) throw Error('Rescale your data to compute representable coefficients.');
+  return {n,mx,my,xx,yy,xy,bYX,bXY,aYX,aXY,r};
+}
+function equation(response,a,b,predictor) {
+  if (b===null) return 'Non-unique: predictor has zero variance.';
+  return response+' = '+fmt(a)+(b<0?' − ':' + ')+fmt(Math.abs(b))+' '+predictor;
+}
+function metric(label,value) {return '<div class="kpi"><span>'+label+'</span><b>'+value+'</b></div>';}
+const NS='http://www.w3.org/2000/svg';
+function svgNode(parent,tag,attrs,text) {
+  const el=document.createElementNS(NS,tag);
+  for (const [key,value] of Object.entries(attrs)) el.setAttribute(key,String(value));
+  if(text!==undefined) el.textContent=text;
+  parent.appendChild(el);return el;
+}
+function drawPlot(pairs,s) {
+  const svg=$('scatter');svg.replaceChildren();
+  svgNode(svg,'title',{id:'plotTitle'},'Scatterplot and both regression lines');
+  svgNode(svg,'desc',{id:'plotDesc'},s.n+' observations. '+equation('Y hat',s.aYX,s.bYX,'X')+' '+equation('X hat',s.aXY,s.bXY,'Y')+'. Pearson r: '+fmt(s.r)+'.');
+  let xmin=Math.min(...pairs.map(p=>p[0])), xmax=Math.max(...pairs.map(p=>p[0]));
+  let ymin=Math.min(...pairs.map(p=>p[1])), ymax=Math.max(...pairs.map(p=>p[1]));
+  const px=xmax>xmin?(xmax-xmin)*.15:Math.max(1,Math.abs(xmin)*.05);
+  const py=ymax>ymin?(ymax-ymin)*.15:Math.max(1,Math.abs(ymin)*.05);
+  xmin-=px;xmax+=px;ymin-=py;ymax+=py;
+  const L=82,R=24,T=30,B=58,W=640,H=420;
+  const X=x=>L+(x-xmin)/(xmax-xmin)*(W-L-R);
+  const Y=y=>H-B-(y-ymin)/(ymax-ymin)*(H-T-B);
+  const defs=svgNode(svg,'defs',{}), clip=svgNode(defs,'clipPath',{id:'plotClip'});
+  svgNode(clip,'rect',{x:L,y:T,width:W-L-R,height:H-T-B});
+  for(let i=0;i<=4;i++) {
+    const x=xmin+(xmax-xmin)*i/4,y=ymin+(ymax-ymin)*i/4;
+    svgNode(svg,'line',{x1:L,y1:Y(y),x2:W-R,y2:Y(y),stroke:'#2d4054'});
+    svgNode(svg,'text',{x:L-9,y:Y(y)+4,fill:'#a7bec8','font-size':12,'text-anchor':'end'},fmt(y));
+    svgNode(svg,'text',{x:X(x),y:H-B+23,fill:'#a7bec8','font-size':12,'text-anchor':'middle'},fmt(x));
+  }
+  svgNode(svg,'text',{x:(L+W-R)/2,y:H-10,fill:'#a7bec8','font-size':14,'text-anchor':'middle'},'X');
+  svgNode(svg,'text',{x:L,y:18,fill:'#a7bec8','font-size':14},'Y');
+  const group=svgNode(svg,'g',{'clip-path':'url(#plotClip)'});
+  if(s.bYX!==null) {
+    // Centered form is more stable than a + b*x for large offsets.
+    svgNode(group,'line',{x1:X(xmin),y1:Y(s.my+s.bYX*(xmin-s.mx)),x2:X(xmax),y2:Y(s.my+s.bYX*(xmax-s.mx)),stroke:'#69d6ca','stroke-width':3});
+  }
+  if(s.bXY!==null) {
+    svgNode(group,'line',{x1:X(s.mx+s.bXY*(ymin-s.my)),y1:Y(ymin),x2:X(s.mx+s.bXY*(ymax-s.my)),y2:Y(ymax),stroke:'#e3bc7e','stroke-width':3,'stroke-dasharray':'9 6'});
+  }
+  for(const [x,y] of pairs) {
+    const point=svgNode(group,'circle',{cx:X(x),cy:Y(y),r:5,fill:'#e8f4f6',stroke:'#101d2d','stroke-width':1.5});
+    svgNode(point,'title',{},'('+fmt(x)+', '+fmt(y)+')');
+  }
+  const cx=X(s.mx),cy=Y(s.my);
+  const diamond=svgNode(group,'path',{d:'M '+cx+' '+(cy-7)+' L '+(cx+7)+' '+cy+' L '+cx+' '+(cy+7)+' L '+(cx-7)+' '+cy+' Z',fill:'#e18fa8'});
+  svgNode(diamond,'title',{},'Centroid ('+fmt(s.mx)+', '+fmt(s.my)+')');
+}
+function compute() {
+  try {
+    const pairs=parseData($('dataset').value),s=statistics(pairs);
+    const valid=s.r!==null,product=valid?s.bYX*s.bXY:null;
+    const signed=valid?Math.sign(s.xy)*Math.sqrt(product):null;
+    const difference=valid?Math.abs(s.r-signed):null;
+    let verification;
+    if(!valid) verification='Correlation and the product identity require positive variance in both variables. A non-unique regression has infinitely many intercept/slope pairs with the same fitted values at the observed predictor.';
+    else if(!Number.isFinite(signed)) verification='The product overflows floating-point precision. Rescale one variable to verify the identity numerically.';
+    else verification='b(Y|X) × b(X|Y) = '+fmt(product)+'; r² = '+fmt(s.r*s.r)+'. Signed square root = '+fmt(signed)+'. Absolute difference from r = '+difference.toExponential(2)+'. '+(difference<1e-10?'Verified within floating-point tolerance.':'Rescale your data for a more stable comparison.');
+    $('results').innerHTML='<div class="kpis">'+metric('Pairs',String(s.n))+metric('Pearson r',fmt(s.r))+metric('R² (Y on X)',s.yy>0?fmt(valid?s.r*s.r:0):'undefined')+'</div>'+
+    '<div class="table-wrap"><table><caption>Centered sums are unnormalized. Regression coefficients refer to the predictor named in each column.</caption><thead><tr><th>Quantity</th><th>Value</th></tr></thead><tbody>'+
+    [['Mean X',s.mx],['Mean Y',s.my],['Sxx',s.xx],['Syy',s.yy],['Sxy',s.xy]].map(([k,v])=>'<tr><td>'+k+'</td><td>'+fmt(v)+'</td></tr>').join('')+'</tbody></table></div>'+
+    '<div class="grid"><article class="card"><h3>Y on X</h3><p>a = '+fmt(s.aYX)+' · b = '+fmt(s.bYX)+'</p><div class="formula">'+equation('ŷ',s.aYX,s.bYX,'x')+'</div></article>'+
+    '<article class="card"><h3>X on Y</h3><p>a = '+fmt(s.aXY)+' · b = '+fmt(s.bXY)+'</p><div class="formula">'+equation('x̂',s.aXY,s.bXY,'y')+'</div></article></div>'+
+    '<div class="notice">'+verification+'</div>';
+    drawPlot(pairs,s);
+    $('results').hidden=false;$('plotWrap').hidden=false;$('error').textContent='';
+  } catch(error) {
+    $('error').textContent=error.message;$('results').hidden=true;$('plotWrap').hidden=true;
+  }
+}
+function preset(value) {$('dataset').value=value;compute();}
+$('compute').addEventListener('click',compute);
+$('resetData').addEventListener('click',()=>preset('1, 2\n2, 4\n3, 5\n4, 4\n5, 5'));
+$('negativeData').addEventListener('click',()=>preset('1, 5\n2, 4\n3, 5\n4, 4\n5, 2'));
+$('nonlinearData').addEventListener('click',()=>preset('-1, 1\n0, 0\n1, 1'));
+$('print').addEventListener('click',()=>window.print());
+compute();
+</script>
+</body>
+</html>
+
